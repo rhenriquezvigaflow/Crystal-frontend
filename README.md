@@ -40,6 +40,74 @@ Build:
 npm run build
 ```
 
+## Node.js and frontend security baseline
+
+- Required Node.js: `24.22.1 LTS` (the accepted range is `>=24.22.1 <25`).
+- Required npm major version: `11` (Node.js 24.22.1 includes `npm@11.19.1`).
+- The project is a static Vite build. IIS serves the contents of `dist`; Node.js
+  is not a production service and does not need to remain running after the
+  build is published.
+- Vite is pinned to the compatible `^7.3.7` patch line. Axios now requires
+  `^1.20.0` and React Router DOM requires `^7.18.4`; the lockfile also includes
+  patched transitive dependencies. React remains on the existing React 19
+  major line.
+- Flowbite React and `deepmerge-ts` are not dependencies of this project.
+
+### Windows build validation
+
+Use an elevated shell only when the IIS publication directory requires it.
+This command sequence does not restart IIS, FastAPI, or collector services.
+
+```powershell
+cd C:\WebCrystalScada\crystal-frontend
+node -v # must report 24.22.1
+npm -v  # must report an npm 11 release
+npm ci --offline=false
+npm audit --offline=false
+npm run lint
+npm test
+npm run build
+```
+
+The server's npm configuration currently has `offline=true`, so the explicit
+flag is required for a live security audit and for fetching uncached packages.
+`run-frontend-crystal.bat` uses `npm ci` so development installs remain
+reproducible from `package-lock.json` when the packages are cached.
+
+### IIS deployment and rollback
+
+The deployed site is static and is currently configured to serve from
+`C:\inetpub\wwwroot\CrystalScada`. Build and validate `dist` first, then copy
+the current published directory to a timestamped backup outside the site root.
+Copy the new `dist` contents into the existing site directory while preserving
+the IIS site and binding configuration. Validate login, a SCADA map, historical
+ApexCharts data, pump/sensor/KPI state updates, REST calls, and the WebSocket
+connection before considering the release complete.
+
+If validation fails, restore the saved static files to the same IIS physical
+path. No FastAPI, collector, PLC, database, API, or WebSocket configuration
+change is part of this frontend rollback. See `docs/HTTPS_IIS.md` for the
+existing IIS and TLS configuration.
+
+### Security validation record
+
+- Online `npm audit --offline=false` found 14 vulnerable packages before the
+  compatible dependency updates (11 high, 2 moderate, 1 low) and zero afterward.
+- `npm ci --offline=false` completed on Node.js 24.22.1 / npm 11.19.1; the
+  patched dependencies are installed locally.
+- `npm test`: 15 passed. `npm run build`: passed on Node.js 24.22.1, with the
+  existing large-chunk warning. `npm run lint`: 3 errors and 1 warning in
+  existing application code. A separate TypeScript check also finds existing
+  application and SVG typing errors. Neither lint nor TypeScript is part of the
+  Vite build script.
+- No `npm audit fix --force` was used.
+- This server was upgraded from Node.js 24.14.0 / npm 11.9.0 to Node.js
+  24.22.1 / npm 11.19.1 using the official x64 MSI after SHA-256 and
+  Authenticode verification. No reboot or backend/collector service restart
+  was required.
+- Live browser checks for SCADA maps, ApexCharts, REST, WebSocket, console
+  errors, and performance remain pending before any production publication.
+
 ## Rutas de la App
 
 - `/login`
