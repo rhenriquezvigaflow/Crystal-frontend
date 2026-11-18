@@ -1,6 +1,6 @@
 .scada-stage { container-type:inline-size; }
 .small-scada-overlay { pointer-events:none; position:absolute; inset:0; z-index:4; }
-.small-circulation-label { position:absolute; z-index:2; color:#1f2937; font-size:clamp(10px,1vw,16px); font-weight:700; line-height:1.05; text-align:center; transform:translate(-50%,-50%); }
+.small-circulation-label { position:absolute; z-index:2; color:#1f2937; font-size:clamp(9px,.9vw,14px); font-weight:700; line-height:1.05; text-align:center; transform:translate(-50%,-50%); }
 .small-pump-volume__card { min-width:70px; }
 .small-pump-volume__label { font-size:10px; }
 .small-pump-volume__value { font-size:16px; }

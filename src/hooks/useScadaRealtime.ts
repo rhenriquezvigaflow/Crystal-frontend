@@ -196,13 +196,13 @@ export function useScadaRealtime(
           setConnectionState("connected");
           setConnectionError(null);
         } catch {
-          setConnectionError("Mensaje de tiempo real invalido.");
+          setConnectionError("Invalid real-time message.");
         }
       };
 
       ws.onerror = () => {
         if (disposed || wsRef.current !== ws) return;
-        setConnectionError("Conexion de tiempo real con error.");
+        setConnectionError("Real-time connection error.");
       };
 
       ws.onclose = (event) => {

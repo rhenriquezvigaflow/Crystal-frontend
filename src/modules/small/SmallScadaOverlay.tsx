@@ -54,6 +54,7 @@ export default function SmallScadaOverlay({
   lagoonMetrics,
 }: Props) {
   const [selectedPump, setSelectedPump] = useState<PumpId | null>(null);
+  const [volumeHistoryPump, setVolumeHistoryPump] = useState<PumpId | null>(null);
   const [modeNotice, setModeNotice] = useState<{ pumpId: PumpId; mode: OperationModeValue } | null>(null);
   const [modeError, setModeError] = useState<string | null>(null);
   const [cyclesByPump, setCyclesByPump] = useState<Record<PumpId, PumpScheduleCycle[]>>(() => (
@@ -78,6 +79,15 @@ export default function SmallScadaOverlay({
     const timeoutId = window.setTimeout(() => setModeNotice(null), 2400);
     return () => window.clearTimeout(timeoutId);
   }, [modeNotice]);
+
+  useEffect(() => {
+    if (!volumeHistoryPump) return undefined;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setVolumeHistoryPump(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [volumeHistoryPump]);
 
   const changeMode = async (pumpId: PumpId, mode: OperationModeValue) => {
     if (!canOperate) return;
@@ -124,19 +134,36 @@ export default function SmallScadaOverlay({
             </div>
           );
         }) : null}
-        {SMALL_PUMPS.filter((pump) => smallScadaMock.pumpVolumesM3[pump.id] !== undefined).map((pump) => (
-          <div
+        {SMALL_PUMPS.filter((pump) => smallScadaMock.pumpFlowLps[pump.id] !== undefined).map((pump) => (
+          <button
             key={`${pump.id}-volume`}
-            className="small-pump-volume pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
+            type="button"
+            className="small-pump-volume pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600"
             style={toSmallScadaPositionStyle(SMALL_SCADA_LAYOUT.pumps[pump.svgId].volume)}
+            aria-label={`Show volume history for ${pump.label}`}
+            onClick={() => setVolumeHistoryPump(pump.id)}
           >
             <PumpVolumeOverlay
               pumpLabel={pump.label}
-              volumeM3={smallScadaMock.pumpVolumesM3[pump.id] ?? 0}
+              flowLps={smallScadaMock.pumpFlowLps[pump.id] ?? 0}
             />
-          </div>
+          </button>
         ))}
       </div>
+      {volumeHistoryPump ? createPortal(
+        <div className="small-pump-modal-backdrop" role="presentation" onMouseDown={() => setVolumeHistoryPump(null)}>
+          <section className="small-pump-modal" role="dialog" aria-modal="true" aria-labelledby="small-volume-history-title" onMouseDown={(event) => event.stopPropagation()}>
+            <header>
+              <h2 id="small-volume-history-title">Volume Pump — {volumeHistoryPump}</h2>
+              <button type="button" className="small-modal-close" onClick={() => setVolumeHistoryPump(null)} aria-label="Close volume history">×</button>
+            </header>
+            <p className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600" role="status">
+              Volume history is unavailable: no historical tag is configured for this pump. The displayed volume is a simulated value.
+            </p>
+          </section>
+        </div>,
+        document.body,
+      ) : null}
       {selectedPump ? (
         <PumpProgrammingModal
           pumpId={selectedPump}

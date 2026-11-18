@@ -60,7 +60,7 @@ httpClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<ErrorPayload>) => {
     const status = error.response?.status ?? 500;
-    const fallback = error.message || `Error HTTP ${status}`;
+    const fallback = error.message || `HTTP error ${status}`;
     const message = extractMessage(error.response?.data, fallback);
     throw new ApiError(status, message);
   },

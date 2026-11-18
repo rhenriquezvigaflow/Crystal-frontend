@@ -19,8 +19,8 @@ interface LagoonCountryGroup {
   lagoons: LagoonAccess[];
 }
 
-const UNASSIGNED_COUNTRY_NAME = "Sin país";
-const alphabeticalOrder = new Intl.Collator("es", { sensitivity: "base" });
+const UNASSIGNED_COUNTRY_NAME = "No country";
+const alphabeticalOrder = new Intl.Collator("en", { sensitivity: "base" });
 
 function compareByNameAndKey(
   leftName: string,
@@ -176,7 +176,7 @@ export default function Sidebar({
               <div
                 id={groupContentId}
                 role="group"
-                aria-label={`Lagunas de ${group.name}`}
+                aria-label={`Lagoons in ${group.name}`}
                 aria-hidden={!expanded}
                 inert={!expanded}
                 className={[

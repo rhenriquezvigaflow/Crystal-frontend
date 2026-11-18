@@ -349,7 +349,7 @@ export default function AlarmManagerModal({
 
                         <div>
                           <label className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 sm:sr-only">
-                            Activa
+                            Enabled
                           </label>
                           <button
                             type="button"

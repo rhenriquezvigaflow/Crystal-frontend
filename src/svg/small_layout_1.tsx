@@ -3923,7 +3923,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -3949,7 +3949,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={335}
         y={280}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"A - C1LO"}
@@ -3958,7 +3958,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -3984,7 +3984,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={620}
         y={320}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"F - H1LO"}
@@ -3993,7 +3993,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -4019,7 +4019,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={942}
         y={321}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"A - P2H1"}
@@ -4028,7 +4028,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 18,
+        fontSize: 16,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -4054,7 +4054,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={189.8914}
         y={211.59004}
         style={{
-          fontSize: 18,
+          fontSize: 16,
         }}
       >
         {"A - C1LO"}
@@ -4063,7 +4063,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -4089,7 +4089,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={334.50098}
         y={294.83398}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"PUMP"}
@@ -4098,7 +4098,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -4124,7 +4124,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={619.96924}
         y={335.3317}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"PUMP"}
@@ -4133,7 +4133,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
     <text
       xmlSpace="preserve"
       style={{
-        fontSize: 14,
+        fontSize: 12,
         fontFamily: "Calibri",
         InkscapeFontSpecification: "Calibri",
         textAlign: "center",
@@ -4159,7 +4159,7 @@ const SVGComponent = ({ smallPumpColors = {}, onSmallPumpClick, ...props }) => (
         x={941.46338}
         y={335.5817}
         style={{
-          fontSize: 14,
+          fontSize: 12,
         }}
       >
         {"PUMP"}

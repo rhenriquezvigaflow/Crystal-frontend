@@ -60,7 +60,7 @@
     },
     {
       "tag": "P009_STS",
-      "label": "BOMBA CL-FLO12",
+      "label": "CL-FLO12 PUMP",
       "svg_target": "PUMP01",
       "panel": "pump-status",
       "type": "pump"

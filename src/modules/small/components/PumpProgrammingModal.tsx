@@ -105,7 +105,7 @@ export default function PumpProgrammingModal({
             <label className="grid gap-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">
               Pump Flow
               <span className="flex h-9 items-center rounded-md border border-slate-300 bg-slate-50 focus-within:border-sky-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-sky-200">
-                <input className="w-28 bg-transparent px-2 text-center text-xs font-bold text-slate-700 outline-none disabled:cursor-not-allowed disabled:text-slate-500" type="number" inputMode="decimal" min="0" step="0.01" value={draftPumpFlowLph} disabled={readOnly} aria-label="Caudal Flow l/h" onChange={(event) => setDraftPumpFlowLph(Number.parseFloat(event.target.value) || 0)} />
+                <input className="w-28 bg-transparent px-2 text-center text-xs font-bold text-slate-700 outline-none disabled:cursor-not-allowed disabled:text-slate-500" type="number" inputMode="decimal" min="0" step="0.01" value={draftPumpFlowLph} disabled={readOnly} aria-label="Pump flow l/h" onChange={(event) => setDraftPumpFlowLph(Number.parseFloat(event.target.value) || 0)} />
                 <span className="border-l border-slate-300 px-2 text-xs font-bold normal-case text-slate-500">l/h</span>
               </span>
             </label>

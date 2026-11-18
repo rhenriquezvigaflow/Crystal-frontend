@@ -1190,7 +1190,7 @@ const SVGComponent = (props) => (
         }}
         transform="scale(0.91170403,1.0968472)"
       >
-        {"     LAGUNA  "}
+        {"     LAGOON  "}
       </text>
       <g
         id="Group_12-6-4-7-8-9"

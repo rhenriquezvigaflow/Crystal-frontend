@@ -22,9 +22,9 @@ interface Props {
 
 function isWm001Kpi(element: ResolvedScadaElement): boolean {
   const label = String(element.label ?? "").replace(/[^a-z0-9]/gi, "").toUpperCase();
-  if (label === "WM001") return true;
+  if (/^WM0*1$/.test(label)) return true;
 
-  const tag = String(element.tag ?? element.fallback_tag ?? "").toUpperCase();
+  const tag = String(element.tag ?? element.fallback_tag ?? "").toUpperCase().replace(/-/g, "");
   return /(?:^|_)WM0*1(?:_|$)/.test(tag) || /(?:^|_)WM001(?:_|$)/.test(tag);
 }
 

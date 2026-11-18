@@ -41,7 +41,7 @@ export function getLagoonMetricItems({
     },
     {
       key: "dosage",
-      label: labels?.dosage ?? "Dosif",
+      label: labels?.dosage ?? "Dosage",
       value: formatDosage(dosage),
       unit: units?.dosage ?? "ppm",
     },

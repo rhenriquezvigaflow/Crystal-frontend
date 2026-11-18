@@ -1,0 +1,61 @@
+{
+  "lagoon_id": "tilal_2",
+  "map_id": "skid_filtros_2",
+  "layout_id": "layout5",
+  "svg_component": "layout5",
+  "aspect_ratio": "1393.0437 / 1150",
+  "map_name": "SKID No. 2",
+  "map_order": 2,
+  "tags": [
+    { "tag": "PT213_R", "name": "PT-213", "unit": "bar", "type": "REAL", "description": "FILTRATION PUMP DISCHARGE PRESSURE" },
+    { "tag": "PT313_R", "name": "PT-313", "unit": "bar", "type": "REAL", "description": "BACKWASH PUMP DISCHARGE PRESSURE" },
+    { "tag": "PT420_R", "name": "PT-421", "unit": "bar", "type": "REAL", "description": "FILTER INLET PRESSURE" },
+    { "tag": "PT422_R", "name": "PT-422", "unit": "bar", "type": "REAL", "description": "FILTER No. 1 OUTLET PRESSURE" },
+    { "tag": "PT424_R", "name": "PT-424", "unit": "bar", "type": "REAL", "description": "FILTER No. 2 OUTLET PRESSURE" },
+    { "tag": "PT426_R", "name": "PT-426", "unit": "bar", "type": "REAL", "description": "FILTER No. 3 OUTLET PRESSURE" },
+    { "tag": "FIT002_SKID02_R", "name": "FIT-420", "unit": "l/s", "type": "REAL", "description": "FILTER PUMP FLOW" },
+    { "tag": "BACKWASH_SKID2.DIFF_PRES", "name": "PRESSURE DIFFERENTIAL", "unit": "bar", "type": "REAL", "description": "FILTER PRESSURE DIFFERENTIAL" },
+    { "tag": "P210_ST", "name": "P-210", "unit": "-", "type": "INT", "description": "FILTRATION PUMP No. 2 STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "P310_ST", "name": "P-310", "unit": "-", "type": "INT", "description": "BACKWASH PUMP No. 2 STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "MP421_ST", "name": "MP-421", "unit": "-", "type": "INT", "description": "A-C1LO PUMP No. 2 STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "MP420_ST", "name": "MP-420", "unit": "-", "type": "INT", "description": "F-H1LO PUMP No. 2 STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE420_ST", "name": "VX-420", "unit": "-", "type": "INT", "description": "VX-420 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE422_ST", "name": "VX-422", "unit": "-", "type": "INT", "description": "VX-422 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE434_ST", "name": "VX-434", "unit": "-", "type": "INT", "description": "VX-434 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE436_ST", "name": "VX-436", "unit": "-", "type": "INT", "description": "VX-436 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } }
+  ],
+  "kpis": [
+    { "tag": "PT213_R", "label": "PT-213", "unit": "bar", "position": { "top": "41%", "left": "20.5%" }, "icon_type": "pressure" },
+    { "tag": "FIT002_SKID02_R", "label": "FIT-420", "unit": "l/s", "position": { "top": "38%", "left": "30.7%" }, "icon_type": "flow" },
+    { "tag": "PT313_R", "label": "PT-313", "unit": "bar", "position": { "top": "73%", "left": "35%" }, "icon_type": "pressure" },
+    { "tag": "PT420_R", "label": "PT-421", "unit": "bar", "position": { "top": "24.7%", "left": "36.5%" }, "icon_type": "pressure" },
+    { "tag": "PT422_R", "label": "PT-422", "unit": "bar", "position": { "top": "58%", "left": "43%" }, "icon_type": "pressure" },
+    { "tag": "PT424_R", "label": "PT-424", "unit": "bar", "position": { "top": "58%", "left": "56.1%" }, "icon_type": "pressure" },
+    { "tag": "PT426_R", "label": "PT-426", "unit": "bar", "position": { "top": "58%", "left": "70.3%" }, "icon_type": "pressure" },
+    { "tag": "BACKWASH_SKID2.DIFF_PRES", "label": "DIFF. PRESS.", "unit": "bar", "position": { "top": "64%", "left": "36%" }, "icon_type": "pressure" }
+  ],
+  "pumps": [
+    { "tag": "P210_ST", "label": "P-210 FILTRATION", "svg_target": "PUMP-02", "panel": "pump-status", "type": "pump" },
+    { "tag": "P310_ST", "label": "P-310 BACKWASH", "svg_target": "PUMP-03", "panel": "pump-status", "type": "pump" },
+    { "tag": "MP421_ST", "label": "MP-421 A-C1LO", "svg_target": "PUMP-05", "type": "pump" },
+    { "tag": "MP420_ST", "label": "MP-420 F-H1LO", "svg_target": "PUMP-06", "type": "pump" }
+  ],
+  "valves": [
+    { "tag": "VE420_ST", "label": "VX-420", "svg_target": "VALVE01", "type": "valve" },
+    { "tag": "VE422_ST", "label": "VX-422", "svg_target": "VALVE02", "type": "valve" },
+    { "tag": "VE434_ST", "label": "VX-434", "svg_target": "VALVE05", "type": "valve" },
+    { "tag": "VE436_ST", "label": "VX-436", "svg_target": "VALVE03", "type": "valve" }
+  ],
+  "plc_status": {
+    "position": { "top": "12%", "left": "14%" }
+  },
+  "labels": [
+    { "id": "bottom-cleaning", "text": "BOTTOM\nCLEANING", "source_svg_target": "TK01", "source_element_type": "tank", "position": { "top": "54%", "left": "16%" }, "align": "center" },
+    { "id": "lagoon", "text": "LAGOON", "source_svg_target": "TK02", "source_element_type": "tank", "position": { "top": "83.2%", "left": "15%" }, "align": "center" },
+    { "id": "settling-tank", "text": "SETTLING\nTANK", "source_svg_target": "TK03", "source_element_type": "tank", "position": { "top": "50.2%", "left": "92.1%" }, "align": "center" },
+    { "id": "p210", "text": "P-210\nFILTRATION", "source_svg_target": "PUMP-02", "source_element_type": "pump", "position": { "top": "64.5%", "left": "18.5%" }, "align": "center" },
+    { "id": "p310", "text": "P-310\nBACKWASH", "source_svg_target": "PUMP-03", "source_element_type": "pump", "position": { "top": "89%", "left": "18.3%" }, "align": "center" },
+    { "id": "mp421", "text": "MP-421\nA-C1LO", "source_svg_target": "PUMP-05", "source_element_type": "pump", "position": { "top": "27%", "left": "88%" }, "align": "center" },
+    { "id": "mp420", "text": "MP-420\nF-H1LO", "source_svg_target": "PUMP-06", "source_element_type": "pump", "position": { "top": "27%", "left": "94%" }, "align": "center" }
+  ]
+}

@@ -26,12 +26,12 @@ const SVGComponent = (props) => (
       inkscape:pageopacity={0}
       inkscape:pagecheckerboard={0}
       inkscape:deskcolor="#d1d1d1"
-      inkscape:zoom={0.66521739}
-      inkscape:cx={577.25491}
-      inkscape:cy={636.63399}
+      inkscape:zoom={0.94075945}
+      inkscape:cx={976.87033}
+      inkscape:cy={739.29632}
       inkscape:window-width={1920}
       inkscape:window-height={1009}
-      inkscape:window-x={-8}
+      inkscape:window-x={1912}
       inkscape:window-y={-8}
       inkscape:window-maximized={1}
       inkscape:current-layer="Capa_1"
@@ -1655,6 +1655,20 @@ const SVGComponent = (props) => (
       sodipodi:nodetypes="cc"
     />
     <path
+      style={{
+        fill: "#36ade9",
+        fillOpacity: 0,
+        stroke: "#36ade9",
+        strokeWidth: 4,
+        strokeLinecap: "square",
+        strokeMiterlimit: 10.7,
+        strokeDasharray: "none",
+        strokeLinejoin: "round",
+      }}
+      d="m 1258.0324,820.00001 93.8381,0.0391 V 669.60882"
+      id="path13"
+    />
+    <path
       className="st23"
       d="m 1359.2112,595.5322 v 71.50444 c 0,1.09315 -0.6,1.99338 -1.2,1.99338 h -122 c -0.7,0 -1.2,-0.90023 -1.2,-1.99338 V 595.5322"
       id="path38-2"
@@ -2250,12 +2264,12 @@ const SVGComponent = (props) => (
       }}
       transform="translate(-12.010192,6.7897392)"
     >
-      <tspan x={1162.1543} y={49} id="tspan2">
+      <tspan x={1162.1543} y={49} id="tspan4">
         <tspan
           style={{
             fill: "#2c2c2c",
           }}
-          id="tspan1"
+          id="tspan3"
         >
           {"Equipment Operation"}
         </tspan>

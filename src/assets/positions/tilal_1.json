@@ -1,0 +1,65 @@
+{
+  "lagoon_id": "tilal_1",
+  "layout_id": "layout3",
+  "svg_component": "layout3",
+  "aspect_ratio": "1393.0437 / 1150",
+  "map_name": "SKID No. 1",
+  "map_order": 1,
+  "default_map": true,
+  "tags": [
+    { "tag": "PT203_R", "name": "PT-203", "unit": "bar", "type": "REAL", "description": "FILTRATION PUMP DISCHARGE PRESSURE" },
+    { "tag": "PT401_R", "name": "PT-401", "unit": "bar", "type": "REAL", "description": "FILTER INLET PRESSURE" },
+    { "tag": "PT402_R", "name": "PT-402", "unit": "bar", "type": "REAL", "description": "FILTER No. 1 OUTLET PRESSURE" },
+    { "tag": "PT404_R", "name": "PT-404", "unit": "bar", "type": "REAL", "description": "FILTER No. 2 OUTLET PRESSURE" },
+    { "tag": "PT406_R", "name": "PT-406", "unit": "bar", "type": "REAL", "description": "FILTER No. 3 OUTLET PRESSURE" },
+    { "tag": "FIT002_R", "name": "FIT-400", "unit": "l/s", "type": "REAL", "description": "FILTER PUMP FLOW" },
+    { "tag": "WM001_TOT", "name": "WM-001", "unit": "m3", "type": "REAL", "description": "MAKEUP WATER TOTALIZER" },
+    { "tag": "BACKWASH.DIFF_PRES", "name": "PRESSURE DIFFERENTIAL", "unit": "bar", "type": "REAL", "description": "FILTER PRESSURE DIFFERENTIAL" },
+    { "tag": "P200_ST", "name": "P-200", "unit": "-", "type": "INT", "description": "FILTRATION PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "P300_ST", "name": "P-300", "unit": "-", "type": "INT", "description": "BACKWASH PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "P500_ST", "name": "P-500", "unit": "-", "type": "INT", "description": "CLARIFIED RETURN PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "MP110_ST", "name": "MP-110", "unit": "-", "type": "INT", "description": "CL-FLO12 PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "MP401_ST", "name": "MP-401", "unit": "-", "type": "INT", "description": "A-C1LO PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "MP400_ST", "name": "MP-400", "unit": "-", "type": "INT", "description": "F-H1LO PUMP STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE400_ST", "name": "VX-416", "unit": "-", "type": "INT", "description": "VX-400 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE402_ST", "name": "VX-400", "unit": "-", "type": "INT", "description": "VX-402 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE414_ST", "name": "VX-414", "unit": "-", "type": "INT", "description": "VX-414 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } },
+    { "tag": "VE416_ST", "name": "VX-402", "unit": "-", "type": "INT", "description": "VX-416 VALVE STATUS", "states": { "0": "Red", "1": "Green", "2": "Blue", "3": "Yellow" } }
+  ],
+  "kpis": [
+    { "tag": "PT203_R", "label": "PT-203", "unit": "bar", "position": { "top": "40%", "left": "20.5%" }, "icon_type": "pressure" },
+    { "tag": "PT401_R", "label": "PT-401", "unit": "bar", "position": { "top": "24.7%", "left": "36.5%" }, "icon_type": "pressure" },
+    { "tag": "FIT002_R", "label": "FIT-400", "unit": "l/s", "position": { "top": "40%", "left": "30.7%" }, "icon_type": "flow" },
+    { "tag": "PT402_R", "label": "PT-402", "unit": "bar", "position": { "top": "58%", "left": "43%" }, "icon_type": "pressure" },
+    { "tag": "PT404_R", "label": "PT-404", "unit": "bar", "position": { "top": "58%", "left": "56%" }, "icon_type": "pressure" },
+    { "tag": "PT406_R", "label": "PT-406", "unit": "bar", "position": { "top": "54.5%", "left": "80.5%" }, "icon_type": "pressure" },
+    { "tag": "WM001_TOT", "label": "WM-001", "unit": "m3", "position": { "top": "92%", "left": "42%" }, "icon_type": "volume" },
+    { "tag": "BACKWASH.DIFF_PRES", "label": "DIFF. PRESS.", "unit": "bar", "position": { "top": "64%", "left": "36%" }, "icon_type": "pressure" }
+  ],
+  "pumps": [
+    { "tag": "P200_ST", "label": "P-200 FILTRATION", "svg_target": "PUMP-02", "panel": "pump-status", "type": "pump" },
+    { "tag": "P300_ST", "label": "P-300 BACKWASH", "svg_target": "PUMP-03", "panel": "pump-status", "type": "pump" },
+    { "tag": "P500_ST", "label": "P-500 CLARIFIED RETURN", "svg_target": "PUMP04", "panel": "pump-status", "type": "pump" },
+    { "tag": "MP110_ST", "label": "MP-110 CL-FLO12", "svg_target": "PUMP-01", "type": "pump" },
+    { "tag": "MP401_ST", "label": "MP-401 A-C1LO", "svg_target": "PUMP-05", "type": "pump" },
+    { "tag": "MP400_ST", "label": "MP-400 F-H1LO", "svg_target": "PUMP-06", "type": "pump" }
+  ],
+  "valves": [
+    { "tag": "VE400_ST", "label": "VX-400", "svg_target": "Vector_65-4-6-9", "type": "valve" },
+    { "tag": "VE402_ST", "label": "VX-402", "svg_target": "VALVE-02", "type": "valve" },
+    { "tag": "VE414_ST", "label": "VX-414", "svg_target": "Vector_65-4-6-9-7-8", "type": "valve" },
+    { "tag": "VE416_ST", "label": "VX-416", "svg_target": "VALVE-03", "type": "valve" }
+  ],
+  "plc_status": { "position": { "top": "12%", "left": "14%" } },
+  "labels": [
+    { "id": "bottom-cleaning", "text": "BOTTOM\nCLEANING", "source_svg_target": "TK01", "source_element_type": "tank", "position": { "top": "63%", "left": "4.3%" }, "align": "center" },
+    { "id": "clean-water", "text": "CLEAN\nWATER", "source_svg_target": "TK02", "source_element_type": "tank", "position": { "top": "87%", "left": "10%" }, "align": "center" },
+    { "id": "settling-tank", "text": "SETTLING\nTANK", "source_svg_target": "TK03", "source_element_type": "tank", "position": { "top": "50.8%", "left": "91.7%" }, "align": "center" },
+    { "id": "p200", "text": "P-200\nFILTRATION", "source_svg_target": "PUMP-02", "source_element_type": "pump", "position": { "top": "80.7%", "left": "22.7%" }, "align": "center" },
+    { "id": "p300", "text": "P-300\nBACKWASH", "source_svg_target": "PUMP-03", "source_element_type": "pump", "position": { "top": "96.4%", "left": "18.3%" }, "align": "center" },
+    { "id": "p500", "text": "P-500\nCLARIFIED RETURN", "source_svg_target": "PUMP04", "source_element_type": "pump", "position": { "top": "75.1%", "left": "92.5%" }, "align": "center" },
+    { "id": "mp110", "text": "MP-110\nCL-FLO12", "source_svg_target": "PUMP-01", "source_element_type": "pump", "position": { "top": "40%", "left": "10.4%" }, "align": "center" },
+    { "id": "mp401", "text": "MP-401\nA-C1LO", "source_svg_target": "PUMP-05", "source_element_type": "pump", "position": { "top": "27%", "left": "88%" }, "align": "center" },
+    { "id": "mp400", "text": "MP-400\nF-H1LO", "source_svg_target": "PUMP-06", "source_element_type": "pump", "position": { "top": "27%", "left": "94%" }, "align": "center" }
+  ]
+}

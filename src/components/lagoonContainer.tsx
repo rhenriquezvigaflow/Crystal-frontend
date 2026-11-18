@@ -178,14 +178,14 @@ function formatRealtimeTimestamp(
   if (Number.isNaN(parsed.getTime())) return null;
 
   try {
-    return new Intl.DateTimeFormat("es-CL", {
+    return new Intl.DateTimeFormat("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
       ...(timezone ? { timeZone: timezone } : {}),
     }).format(parsed);
   } catch {
-    return parsed.toLocaleTimeString("es-CL", {
+    return parsed.toLocaleTimeString("en-GB", {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
@@ -943,7 +943,24 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
     timezone,
   } = useScadaRealtime(lagoonId, accessToken, productType);
   const lagoonHeading = lagoon.timezone ?? "SCADA";
-  const historyTimezone = timezone ?? lagoon.timezone;
+  const displayTimezone = timezone ?? lagoon.timezone;
+  const historyTimezone = displayTimezone;
+  const displayLocalTime = useMemo(() => {
+    if (local_time) return local_time;
+    if (!ts || !displayTimezone) return null;
+
+    try {
+      return new Intl.DateTimeFormat("en-GB", {
+        timeZone: displayTimezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+      }).format(new Date(ts));
+    } catch {
+      return null;
+    }
+  }, [displayTimezone, local_time, ts]);
   const overlayTagIds = useMemo(
     () =>
       Array.from(new Set([
@@ -1118,8 +1135,8 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
           equipmentTagLookup={equipmentTagLookup}
           loading={scadaMapLoading}
           plcStatus={plc_status}
-          localTime={local_time}
-          timezone={timezone}
+          localTime={displayLocalTime}
+          timezone={displayTimezone}
           filterStatus={filterStatus}
           canControl={lagoon.can_control}
           onStartPump={handleStartPump}

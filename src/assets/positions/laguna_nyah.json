@@ -342,7 +342,7 @@
       }
     },
     {
-      "label": "DECANTADOR",
+      "label": "SETTLING TANK",
       "svg_target": "TK03",
       "type": "tank",
       "state_tags": {

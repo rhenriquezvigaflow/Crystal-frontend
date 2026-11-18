@@ -1147,7 +1147,7 @@ const SVGComponent = (props) => (
           strokeWidth: 1.52558,
         }}
       >
-        {"     LAGUNA  "}
+        {"     LAGOON  "}
       </text>
       <g
         id="Group_12-6-4-7-8-9"

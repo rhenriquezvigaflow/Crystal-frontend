@@ -109,24 +109,15 @@ export function normalizeDiscreteState(value: unknown): number | null {
 
 export function getDiscreteStateLabel(
   value: unknown,
-  locale: "es" | "en" = "es",
 ): string {
   const state = normalizeDiscreteState(value);
-  const labels = locale === "en"
-    ? {
-        0: "Stopped",
-        1: "Running",
-        2: "Moving",
-        3: "Fault",
-        unknown: "No data",
-      }
-    : {
-        0: "Detenida",
-        1: "Funcionando",
-        2: "Moviendose",
-        3: "Falla",
-        unknown: "Sin dato",
-      };
+  const labels = {
+    0: "Stopped",
+    1: "Running",
+    2: "Moving",
+    3: "Fault",
+    unknown: "No data",
+  };
 
   switch (state) {
     case 0:

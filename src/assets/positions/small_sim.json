@@ -101,7 +101,7 @@
     {
       "id": "dosif001",
       "tag": "CONTADOR",
-      "label": "CONTADOR",
+      "label": "COUNTER",
       "module_id": "dosif001",
       "command_id": "set_contador",
       "min": 0,

@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const acceptLoginResponse = (res: LoginSuccessResponse, fallbackEmail?: string) => {
     if (!res.access_token || !isTokenValid(res.access_token)) {
-      throw new Error("Token invalido");
+      throw new Error("Invalid token");
     }
 
     const userEmail = res.user?.email ?? fallbackEmail ?? null;

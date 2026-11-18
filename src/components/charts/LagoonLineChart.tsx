@@ -106,13 +106,13 @@ export default function LagoonLineChart({
       if (Number.isNaN(date.getTime())) return "";
 
       try {
-        return new Intl.DateTimeFormat(undefined, {
+        return new Intl.DateTimeFormat("en-GB", {
           timeZone: lagoonTz,
           ...options,
         }).format(date);
       } catch {
         // Fallback in case the timezone value is invalid
-        return new Intl.DateTimeFormat(undefined, options).format(
+        return new Intl.DateTimeFormat("en-GB", options).format(
           date,
         );
       }

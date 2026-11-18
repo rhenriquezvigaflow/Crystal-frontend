@@ -67,7 +67,7 @@ export async function downloadPumpEventsReport(
   productType: ProductType,
 ): Promise<PumpEventsReportDownload> {
   const normalizedLagoonId = normalizeLagoonId(lagoonId);
-  const fallbackFilename = `reporte_pumps_${normalizedLagoonId || "laguna"}.xlsx`;
+  const fallbackFilename = `pump_report_${normalizedLagoonId || "lagoon"}.xlsx`;
 
   if (!normalizedLagoonId) {
     return {

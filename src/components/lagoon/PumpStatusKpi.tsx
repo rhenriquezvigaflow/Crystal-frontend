@@ -247,7 +247,7 @@ export default function PumpStatusKpi({
 
                 {!eventsLoading && !eventsError && events.length === 0 && (
                   <div className="mt-2 text-xs text-slate-500">
-                    {eventsEmpty ? "Sin eventos recientes" : "No events for this pump"}
+                    {eventsEmpty ? "No recent events" : "No events for this pump"}
                   </div>
                 )}
               </div>

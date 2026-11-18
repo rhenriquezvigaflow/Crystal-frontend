@@ -83,7 +83,7 @@ async function safeErrorMessage(res: Response): Promise<string> {
   } catch {
     // ignore
   }
-  return `Error HTTP ${res.status}`;
+  return `HTTP error ${res.status}`;
 }
 
 type HttpRequestInit = RequestInit & {

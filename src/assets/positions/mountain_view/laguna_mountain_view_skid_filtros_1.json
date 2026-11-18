@@ -232,7 +232,7 @@
     },
     {
       "id": "tank-label-setting",
-      "text": "SETTING\nTANK",
+      "text": "SETTLING\nTANK",
       "source_svg_target": "TK03",
       "source_element_type": "tank",
       "position": { "top": "50.8%", "left": "91.7%" },

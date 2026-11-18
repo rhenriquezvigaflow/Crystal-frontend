@@ -19,7 +19,7 @@ export function formatPumpEventTime(
   if (!parsed) return "--";
 
   try {
-    return new Intl.DateTimeFormat("es-CL", {
+    return new Intl.DateTimeFormat("en-GB", {
       day: "2-digit",
       month: "2-digit",
       hour: "2-digit",
@@ -30,7 +30,7 @@ export function formatPumpEventTime(
       .format(parsed)
       .replace(",", "");
   } catch {
-    return parsed.toLocaleString("es-CL", {
+    return parsed.toLocaleString("en-GB", {
       day: "2-digit",
       month: "2-digit",
       hour: "2-digit",

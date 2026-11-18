@@ -1039,7 +1039,7 @@ function normalizeLagoonMetric(
   if (!key) return null;
 
   const fallbackLabel =
-    key === "temperature" ? "TEMP" : key === "orp" ? "ORP" : "Dosif";
+    key === "temperature" ? "TEMP" : key === "orp" ? "ORP" : "Dosage";
   const fallbackUnit =
     key === "temperature" ? "C" : key === "orp" ? "mV" : "ppm";
 

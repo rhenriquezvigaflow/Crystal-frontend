@@ -38,7 +38,7 @@ export async function getThresholdsView(
 ): Promise<ThresholdViewResponse> {
   const normalizedLagoonId = normalizeLagoonId(lagoonId);
   if (!normalizedLagoonId) {
-    throw new ApiError(400, "lagoon_id es requerido.");
+    throw new ApiError(400, "lagoon_id is required.");
   }
 
   const { data } = await httpClient.get<ThresholdViewResponse>(
@@ -54,7 +54,7 @@ export async function upsertThresholds(
 ): Promise<ThresholdConfigResponse> {
   const normalizedLagoonId = normalizeLagoonId(lagoonId);
   if (!Array.isArray(payload.items) || payload.items.length === 0) {
-    throw new ApiError(422, "Debe enviar al menos un item en la configuracion.");
+    throw new ApiError(422, "Provide at least one item in the configuration.");
   }
 
   const { data } = await httpClient.put<ThresholdConfigResponse>(

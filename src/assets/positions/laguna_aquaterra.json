@@ -107,7 +107,7 @@
     { "id": "area-f-h1lo-label", "text": "F-H1LO", "source_svg_target": "PUMP-06", "source_element_type": "pump", "position": { "top": "36.7%", "left": "96%" } },
     { "id": "valve-title-ve-322", "text": "VE-322", "source_svg_target": "VALVE02", "source_element_type": "valve", "position": { "top": "53%", "left": "26%" } },
     { "id": "valve-title-ve-318", "text": "VE-318", "source_svg_target": "VALVE05", "source_element_type": "valve", "position": { "top": "60%", "left": "85.2%" } },
-    { "id": "tank-title-cleaning-bottom", "text": "DEEP\nCLEANNING", "source_element_type": "tank", "position": { "top": "67%", "left": "7%" } },
+    { "id": "tank-title-cleaning-bottom", "text": "DEEP\nCLEANING", "source_element_type": "tank", "position": { "top": "67%", "left": "7%" } },
     { "id": "lagoon-title", "text": "LAGOON", "source_element_type": "tank", "position": { "top": "88%", "left": "8%" } },
     {
       "id": "pump-title-p-002",

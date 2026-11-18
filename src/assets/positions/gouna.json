@@ -88,21 +88,21 @@
   "pumps": [
     {
       "tag": "P002_STS_SCADA",
-      "label": "Pump Retrolavado",
+      "label": "Backwash Pump",
       "svg_target": "PUMP-03",
       "panel": "pump-status",
       "type": "pump"
     },
     {
       "tag": "P006_STS_SCADA",
-      "label": "Pump Filtracion",
+      "label": "Filtration Pump",
       "svg_target": "PUMP-02",
       "panel": "pump-status",
       "type": "pump"
     },
     {
       "tag": "P007_STS_SCADA",
-      "label": "Pump Retorno Clarificado",
+      "label": "Clarified Return Pump",
       "svg_target": "PUMP-04",
       "panel": "pump-status",
       "type": "pump"
@@ -121,7 +121,7 @@
     },
     {
       "tag": "RETRO_SCADA",
-      "label": "Retrolavado Filtros",
+      "label": "Filter Backwash",
       "panel": "pump-status",
       "always_visible": true,
       "type": "pump"
@@ -156,7 +156,7 @@
   "labels": [
     {
       "id": "pump-title-pump-retrolavado",
-      "text": "Pump Retrolavado",
+      "text": "Backwash Pump",
       "source_svg_target": "PUMP-03",
       "source_element_type": "pump",
       "position": {
@@ -166,7 +166,7 @@
     },
     {
       "id": "pump-title-pump-filtracion",
-      "text": "Pump Filtracion",
+      "text": "Filtration Pump",
       "source_svg_target": "PUMP-02",
       "source_element_type": "pump",
       "position": {
@@ -176,7 +176,7 @@
     },
     {
       "id": "pump-title-pump-retorno-clarificado",
-      "text": "Pump Retorno Clarificado",
+      "text": "Clarified Return Pump",
       "source_svg_target": "PUMP-04",
       "source_element_type": "pump",
       "position": {

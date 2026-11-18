@@ -176,7 +176,7 @@ export default function Login() {
             ) : (
               <form onSubmit={handleTwoFactorSubmit} className="space-y-5">
                 <div className="rounded-lg border border-white/25 bg-white/12 px-4 py-3 text-sm">
-                  {challengeMessage || "Introduzca el numero de 4 digitos"}
+                  {challengeMessage || "Enter the 4-digit code"}
                 </div>
 
                 <div>
