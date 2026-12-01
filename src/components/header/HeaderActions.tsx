@@ -133,7 +133,7 @@ export default function HeaderActions({
         </button>
       ) : null}
 
-      <button
+      {onOpenAlarms && <button
         type="button"
         onClick={onOpenAlarms}
         aria-label="Alarms"
@@ -142,7 +142,7 @@ export default function HeaderActions({
       >
         <BellIcon />
         {!compact ? <span className="text-xs font-semibold tracking-wide">Alarms</span> : null}
-      </button>
+      </button>}
 
       <button
         type="button"

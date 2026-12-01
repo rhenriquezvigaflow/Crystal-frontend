@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import type { LagoonAccess } from "../api/lagoonsApi";
 import { useProduct } from "../modules/shared/product/useProduct";
-import { legacyCrystalLagoonPath, productLagoonPath } from "../modules/shared/routing/paths";
+import { legacyCrystalLagoonPath, productDashboardPath, productLagoonPath } from "../modules/shared/routing/paths";
 
 interface Props {
   lagoons: LagoonAccess[];
@@ -79,6 +79,7 @@ export default function Sidebar({
 }: Props) {
   const navigate = useNavigate();
   const product = useProduct();
+  const location = useLocation();
   const lagoonGroups = useMemo(() => groupLagoonsByCountry(lagoons), [lagoons]);
   const selectedCountryKey =
     lagoonGroups.find((group) =>
@@ -137,6 +138,14 @@ export default function Sidebar({
       </div>
 
       <nav className="relative space-y-2">
+        <button
+          type="button"
+          onClick={() => { navigate(productDashboardPath(product.id)); onNavigate?.(); }}
+          aria-current={location.pathname === productDashboardPath(product.id) ? "page" : undefined}
+          className={`w-full rounded-[14px] px-4 py-3 text-left text-sm font-semibold transition ${location.pathname === productDashboardPath(product.id) ? "border border-sky-100 bg-white/92 text-slate-900 shadow-sm" : "text-slate-700 hover:bg-white/72"}`}
+        >
+          DASHBOARD
+        </button>
         {!lagoonGroups.length && (
           <div className="rounded-[14px] border border-slate-200 bg-white/75 px-4 py-3 text-[15px] text-slate-600">
             No lagoons available.
