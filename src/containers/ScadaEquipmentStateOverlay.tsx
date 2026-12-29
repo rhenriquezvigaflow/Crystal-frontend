@@ -29,6 +29,12 @@ function getBindingKey(binding: ScadaEquipmentStateBinding): string {
   return `${binding.type}:${binding.svg_target.trim().toUpperCase()}`;
 }
 
+function getRendererKey(binding: ScadaEquipmentStateBinding): string {
+  const targetKey = getBindingKey(binding);
+  const range = binding.level_range;
+  return range ? `${targetKey}:${range.min}:${range.max}` : targetKey;
+}
+
 function mergeBindings(
   explicitBindings: ScadaEquipmentStateBinding[],
   elementBindings: ScadaEquipmentStateBinding[],
@@ -58,7 +64,7 @@ function ScadaEquipmentStateOverlay({
     const stage = stageRef.current;
     if (!stage) return undefined;
 
-    const nextKeys = new Set(bindings.map(getBindingKey));
+    const nextKeys = new Set(bindings.map(getRendererKey));
     const rendererMap = rendererMapRef.current;
 
     Array.from(rendererMap.entries()).forEach(([key, renderer]) => {
@@ -68,7 +74,7 @@ function ScadaEquipmentStateOverlay({
     });
 
     bindings.forEach((binding) => {
-      const key = getBindingKey(binding);
+      const key = getRendererKey(binding);
       const existingRenderer = rendererMap.get(key);
 
       if (!existingRenderer) {
@@ -91,7 +97,7 @@ function ScadaEquipmentStateOverlay({
     const rendererMap = rendererMapRef.current;
 
     bindings.forEach((binding) => {
-      const key = getBindingKey(binding);
+      const key = getRendererKey(binding);
       const renderer = rendererMap.get(key);
       if (!renderer) return;
 

@@ -1,0 +1,38 @@
+{
+  "lagoon_id": "highlandspark",
+  "map_id": "limpieza_fondo",
+  "layout_id": "layout6",
+  "svg_component": "layout6",
+  "aspect_ratio": "1400 / 1150",
+  "map_name": "BOTTOM CLEANING",
+  "map_order": 2,
+  "tags": [
+    {
+      "tag": "LF_ST",
+      "name": "BOTTOM CLEANING STATUS",
+      "type": "INT",
+      "states": { "0": "STOPPED", "1": "STANDBY", "2": "RUNNING", "3": "FAULT" }
+    }
+  ],
+  "kpis": [
+    { "tag": "PT101_R", "label": "PT-101", "unit": "bar", "position": { "top": "62%", "left": "37%" }, "icon_type": "pressure" },
+    { "tag": "PT103_R", "label": "PT-103", "unit": "bar", "position": { "top": "59.7%", "left": "49%" }, "icon_type": "pressure" },
+    { "tag": "FIT100_R", "label": "FIT-100", "unit": "L/s", "position": { "top": "51%", "left": "64%" }, "icon_type": "flow" },
+    { "tag": "TE100_R", "label": "TEMP", "unit": "°C", "position": { "top": "52%", "left": "25%" }, "icon_type": "temperature" },
+    { "tag": "TH101_R", "label": "HUMIDITY", "unit": "%", "position": { "top": "52%", "left": "34%" }, "icon_type": "humidity" },
+    { "tag": "P100_FREQ", "label": "P-100 FREQUENCY", "unit": "Hz", "position": { "top": "71%", "left": "55%" }, "icon_type": "frequency" }
+  ],
+  "pumps": [
+    { "tag": "P100_ST", "label": "P-100 BOTTOM CLEANING", "svg_target": "PUMP01", "panel": "pump-status", "type": "pump" }
+  ],
+  "labels": [
+    { "id": "p-100-label", "text": "P-100\nBOTTOM CLEANING", "source_svg_target": "PUMP01", "source_element_type": "pump", "position": { "top": "72.5%", "left": "43.7%" } },
+    { "id": "bottom-cleaning-tank-label", "text": "BOTTOM\nCLEANING TANK", "source_svg_target": "TK01", "source_element_type": "tank", "position": { "top": "52.5%", "left": "90.2%" }, "color": "white", "font_weight": 500 },
+    { "id": "skid-number-label", "text": ": 1", "position": { "top": "48.4%", "left": "47.5%" }, "align": "left", "font_size": 22 },
+    { "id": "mp-100-label", "text": "MP-100\nA-C1LO", "source_svg_target": "PUMP02", "source_element_type": "pump", "position": { "top": "45%", "left": "84%" } }
+  ],
+  "plc_status": {
+    "position": { "top": "12%", "left": "14%" },
+    "status_tag": "LF_ST"
+  }
+}

@@ -57,6 +57,7 @@ function ScadaOverlay({
               label={element.label}
               value={value}
               unit={element.unit}
+              valueOnly={element.value_only === true}
               position={element.position}
               placement={placements[element.id]}
               onClick={onClick}

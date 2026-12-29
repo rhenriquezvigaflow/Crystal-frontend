@@ -12,6 +12,7 @@ interface Props {
   label?: string | null;
   value: unknown;
   unit?: string | null;
+  valueOnly?: boolean;
   position?: ScadaLayoutPosition | null;
   scale?: number;
   placement?: ScadaOverlayPlacement | null;
@@ -51,7 +52,7 @@ function formatTagTitle(tag?: string | null, label?: string | null): string {
   return cleaned;
 }
 
-function KPIComponent({ tag, label, value, unit, position, scale = 1, placement, onClick }: Props) {
+function KPIComponent({ tag, label, value, unit, valueOnly = false, position, scale = 1, placement, onClick }: Props) {
   const effectiveScale = placement?.scale ?? scale;
   const overlayStyle = placement?.style ?? (
     position?.left && position.top
@@ -64,6 +65,19 @@ function KPIComponent({ tag, label, value, unit, position, scale = 1, placement,
   const displayLabel = formatTagTitle(tag, label);
   const displayValue = formatValue(value);
   const isCompact = effectiveScale < 0.75;
+  if (valueOnly) {
+    return (
+      <div
+        className={`absolute inline-flex w-max items-baseline gap-1 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 leading-none text-white shadow-sm ring-1 ring-white/25 ${isCompact ? "text-xs" : "text-sm"}`}
+        style={{ ...overlayStyle, fontFamily: SCADA_FONT_FAMILY }}
+      >
+        <span className="sr-only">{displayLabel}: </span>
+        <span className="font-semibold tabular-nums">{displayValue}</span>
+        {unit && <span className="text-[0.8em] text-slate-200">{unit}</span>}
+      </div>
+    );
+  }
+
   const showLabel = effectiveScale >= 0.65;
   const overlayTitle = `${displayLabel}: ${displayValue}${unit ? ` ${unit}` : ""}`;
 

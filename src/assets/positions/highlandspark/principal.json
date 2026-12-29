@@ -1,0 +1,68 @@
+{
+  "lagoon_id": "highlandspark",
+  "map_id": "principal",
+  "layout_id": "layout2",
+  "svg_component": "layout2",
+  "aspect_ratio": "1400 / 1150",
+  "map_name": "MAIN",
+  "map_order": 1,
+  "default_map": true,
+  "tags": [
+    {
+      "tag": "P200_ST",
+      "name": "P-200 FILTRATION / BACKWASH",
+      "type": "INT",
+      "states": { "0": "STOPPED", "1": "RUNNING", "2": "MOVING", "3": "FAULT" }
+    }
+  ],
+  "kpis": [
+    { "tag": "PT203_R", "label": "PT-203", "unit": "bar", "position": { "top": "48%", "left": "29.3%" }, "icon_type": "pressure" },
+    { "tag": "PT301_R", "label": "PT-301", "unit": "bar", "position": { "top": "29%", "left": "37%" }, "icon_type": "pressure" },
+    { "tag": "PT303_R", "label": "PT-303", "unit": "bar", "position": { "top": "62%", "left": "72%" }, "icon_type": "pressure" },
+    { "tag": "FIT200_R", "label": "FIT-200", "unit": "l/s", "position": { "top": "39.6%", "left": "29.3%" }, "icon_type": "flow" },
+    { "tag": "WM01_TOT", "label": "WM-001", "unit": "m3", "position": { "top": "91.5%", "left": "42%" }, "icon_type": "volume" },
+    { "tag": "LT001_R", "label": "Bottom Cleaning Tank Level", "unit": "cm", "value_only": true, "position": { "top": "47.3%", "left": "11.7%" } },
+    { "tag": "LT002_R", "label": "Settling Tank Level", "unit": "cm", "value_only": true, "position": { "top": "56.6%", "left": "92.6%" } }
+  ],
+  "pumps": [
+    { "tag": "P200_ST", "label": "P-200 FILTRATION / BACKWASH", "svg_target": "PUMP02", "panel": "pump-status", "type": "pump" },
+    { "tag": "MP110_ST", "label": "MP-110\nCL-FLO12", "svg_target": "PUMP01", "panel": "pump-status", "type": "pump" },
+    { "tag": "P400_ST", "label": "P-400 CLARIFIED WATER RETURN", "svg_target": "PUMP03", "panel": "pump-status", "type": "pump" },
+    { "tag": "MP310_ST", "label": "MP-310 A-C1LO", "svg_target": "CLFLO12", "type": "pump" },
+    { "tag": "MP300_ST", "label": "MP-300 F-H1LO", "svg_target": "FH1LO", "type": "pump" }
+  ],
+  "valves": [
+    { "tag": "VE300_ST", "label": "VX-300", "svg_target": "VALVE03", "type": "valve" },
+    { "tag": "VE301_ST", "label": "VX-301", "svg_target": "VALVE007", "type": "valve" },
+    { "tag": "VE302_ST", "label": "VX-302", "svg_target": "VALVE04", "type": "valve" },
+    { "tag": "VE303_ST", "label": "VX-303", "svg_target": "VALVE05", "type": "valve" },
+    { "tag": "VE304_ST", "label": "VX-304", "svg_target": "VALVE06", "type": "valve" },
+    { "tag": "VE204_ST", "label": "VX-204", "svg_target": "VALVE01", "type": "valve" },
+    { "tag": "VE203_ST", "label": "VX-203", "svg_target": "VALVE02", "type": "valve" }
+  ],
+  "tanks": [
+    { "tag": "LT001_R", "label": "Bottom Cleaning Tank", "svg_target": "TK01", "type": "tank", "level_range": { "min": 0, "max": 250 } },
+    { "tag": "LT002_R", "label": "Settling Tank", "svg_target": "TK03", "type": "tank", "level_range": { "min": 0, "max": 280 } }
+  ],
+  "labels": [
+    { "id": "p-200-label", "text": "FILTRATION /\n BACKWASH", "source_svg_target": "PUMP02", "source_element_type": "pump", "position": { "top": "63.7%", "left": "27.8%" } },
+    { "id": "mp-110-label", "text": "MP-110\nCL-FLO12", "source_svg_target": "PUMP01", "source_element_type": "pump", "position": { "top": "28%", "left": "11%" } },
+    { "id": "p-400-label", "text": "CLARIFIED \nWATER RETURN", "source_svg_target": "PUMP03", "source_element_type": "pump", "position": { "top": "68.5%", "left": "88%" } },
+    { "id": "mp-310-label", "text": "MP-310\nA-C1LO", "source_svg_target": "CLFLO12", "source_element_type": "pump", "position": { "top": "34%", "left": "87.5%" }, "font_size": 11 },
+    { "id": "mp-300-label", "text": "MP-300\nF-H1LO", "source_svg_target": "FH1LO", "source_element_type": "pump", "position": { "top": "34%", "left": "94.7%" }, "font_size": 11 },
+    { "id": "vx-300-label", "text": "VX-300", "source_svg_target": "VALVE03", "source_element_type": "valve", "position": { "top": "29.9%", "left": "43.7%" } },
+    { "id": "vx-301-label", "text": "VX-301", "source_svg_target": "VALVE007", "source_element_type": "valve", "position": { "top": "30.3%", "left": "71.7%" } },
+    { "id": "vx-302-label", "text": "VX-302", "source_svg_target": "VALVE04", "source_element_type": "valve", "position": { "top": "40.8%", "left": "43.5%" } },
+    { "id": "vx-303-label", "text": "VX-303", "source_svg_target": "VALVE05", "source_element_type": "valve", "position": { "top": "40.9%", "left": "75.4%" } },
+    { "id": "vx-304-label", "text": "VX-304", "source_svg_target": "VALVE06", "source_element_type": "valve", "position": { "top": "52.8%", "left": "75.8%" } },
+    { "id": "vx-204-label", "text": "VX-204", "source_svg_target": "VALVE01", "source_element_type": "valve", "position": { "top": "63%", "left": "17%" } },
+    { "id": "vx-203-label", "text": "VX-203", "source_svg_target": "VALVE02", "source_element_type": "valve", "position": { "top": "86.7%", "left": "16.5%" } },
+    { "id": "bottom-cleaning-tank-label", "text": "BOTTOM\nCLEANING", "source_svg_target": "TK01", "source_element_type": "tank", "position": { "top": "44.3%", "left": "11.7%" }, "color": "#0f172a", "font_size": 13, "font_weight": 500, "background_color": "rgba(255, 255, 255, 0.9)", "text_shadow": "none" },
+    { "id": "clean-water-tank-label", "text": "CLEAN\nWATER", "source_svg_target": "TK02", "source_element_type": "tank", "position": { "top": "71.4%", "left": "5.3%" }, "color": "white", "font_weight": 500 },
+    { "id": "settling-tank-label", "text": "SETTLING\nTANK", "source_svg_target": "TK03", "source_element_type": "tank", "position": { "top": "53.6%", "left": "92.6%" }, "color": "#0f172a", "font_size": 13, "font_weight": 500, "background_color": "rgba(255, 255, 255, 0.9)", "text_shadow": "none" }
+  ],
+  "plc_status": {
+    "position": { "top": "12%", "left": "14%" },
+    "status_tag": "P200_ST"
+  }
+}

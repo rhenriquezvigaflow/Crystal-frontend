@@ -11,6 +11,7 @@ import type {
   ScadaRenderRules,
   ScadaTagDefinition,
   ScadaTextLabelState,
+  ScadaTankLevelRange,
   ScadaTankStateTagCondition,
   ScadaTankStateTagEntry,
   ScadaTankStateTags,
@@ -835,6 +836,9 @@ function normalizeResolvedElement(
 ): ResolvedScadaElement | null {
   const type = normalizeElementType(rawElement.type ?? typeFallback);
   if (!type) return null;
+  const levelRange = type === "tank" ? asRecord(rawElement.level_range) : null;
+  const minLevel = pickFirstNumber(levelRange?.min);
+  const maxLevel = pickFirstNumber(levelRange?.max);
 
   const tag = pickFirstString(
     mappingEntry?.tag,
@@ -879,6 +883,7 @@ function normalizeResolvedElement(
     position: normalizeScadaPosition(rawElement.position as never),
     svg_target: svgTarget,
     unit: pickFirstString(rawElement.unit, mappingEntry?.unit),
+    value_only: pickFirstBoolean(rawElement.value_only, mappingEntry?.value_only),
     icon_type: pickFirstString(
       rawElement.icon_type,
       rawElement.icon,
@@ -897,6 +902,9 @@ function normalizeResolvedElement(
     ),
     fallback_tag: fallbackTag,
     state_tags: normalizeTankStateTags(rawElement, mappingEntry),
+    ...(minLevel !== null && maxLevel !== null && minLevel < maxLevel
+      ? { level_range: { min: minLevel, max: maxLevel } satisfies ScadaTankLevelRange }
+      : {}),
     src: pickFirstString(
       rawElement.src,
       rawElement.image_src,

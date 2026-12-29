@@ -890,6 +890,7 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
   );
 
   const lagoonId = lagoon.lagoon_id;
+  const dataLagoonId = lagoon.localSceneOnly ? "" : lagoonId;
   const lagoonName = lagoon.lagoon_name;
   const maps = useMemo(() => bundle?.maps ?? [], [bundle]);
   const [activeMapIndex, setActiveMapIndex] = useState(0);
@@ -941,7 +942,7 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
     plc_status,
     local_time,
     timezone,
-  } = useScadaRealtime(lagoonId, accessToken, productType);
+  } = useScadaRealtime(dataLagoonId, accessToken, productType);
   const lagoonHeading = lagoon.timezone ?? "SCADA";
   const displayTimezone = timezone ?? lagoon.timezone;
   const historyTimezone = displayTimezone;
@@ -1007,6 +1008,7 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
   const hasRenderableMap = Boolean(activeMap);
   const [realtimeGraceExpired, setRealtimeGraceExpired] = useState<string | null>(null);
   const shouldWaitForRealtime =
+    Boolean(dataLagoonId) &&
     hasRenderableMap &&
     !mapsError &&
     !mapsLoading &&
@@ -1032,11 +1034,9 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
   }, [realtimeGraceKey]);
 
   const scadaMapLoading = !mapsError && (
-      mapsLoading ||
-      (hasRenderableMap && (
-        !scene ||
-      (hasScadaCards && !realtime_ready && !isRealtimeGraceExpired)
-    ))
+    mapsLoading ||
+    (hasRenderableMap && !scene) ||
+    (shouldWaitForRealtime && !isRealtimeGraceExpired)
   );
 
   const realtimePtFitTags = useMemo(
@@ -1142,13 +1142,13 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
           onStartPump={handleStartPump}
           onStopPump={handleStopPump}
           onWriteNumericControl={handleWriteNumericControl}
-          onWm001Click={(tag) => setWm001HistoryTag((currentTag) => currentTag === tag ? null : tag)}
+          onWm001Click={dataLagoonId ? (tag) => setWm001HistoryTag((currentTag) => currentTag === tag ? null : tag) : undefined}
         />
 
         <div className="mt-6 space-y-6">
-          {wm001HistoryTag ? (
+          {dataLagoonId && wm001HistoryTag ? (
             <Wm001HistorySection
-              lagoonId={lagoonId}
+              lagoonId={dataLagoonId}
               tag={wm001HistoryTag}
               timezone={historyTimezone}
               productType={productType}
@@ -1158,7 +1158,7 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
 
           {pumpElements.length ? (
             <PumpStatusSection
-              lagoonId={lagoonId}
+              lagoonId={dataLagoonId}
               pumpElements={pumpElements}
               tagLookup={equipmentTagLookup}
               pumpLastOn={pumpLastOn}
@@ -1168,7 +1168,7 @@ export default function LagoonContainer({ lagoon, onRealtimePtFitTagsChange }: P
           ) : null}
 
           <HistorySection
-            lagoonId={lagoonId}
+            lagoonId={dataLagoonId}
             timezone={historyTimezone}
             productType={productType}
           />

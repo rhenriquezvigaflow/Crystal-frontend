@@ -2,6 +2,7 @@ import type {
   RealtimeTagLookup,
   ResolvedScadaElement,
   ScadaRenderableElementType,
+  ScadaTankLevelRange,
   ScadaTankStateTagCondition,
   ScadaTankStateTagEntry,
   ScadaTankStateTagSelector,
@@ -18,6 +19,7 @@ export interface ScadaEquipmentStateBinding {
   tag?: string | null;
   fallback_tag?: string | null;
   state_tags?: ScadaTankStateTags | null;
+  level_range?: ScadaTankLevelRange | null;
   state?: number | null;
 }
 
@@ -44,7 +46,7 @@ export function getScadaEquipmentStateBindingsFromElements(
   elements: ResolvedScadaElement[],
 ): ScadaEquipmentStateBinding[] {
   return elements
-    .map((element) => {
+    .map((element): ScadaEquipmentStateBinding | null => {
       const type = getRenderableElementType(element.type);
       const svgTarget = normalizeSvgTarget(element.svg_target);
 
@@ -58,7 +60,8 @@ export function getScadaEquipmentStateBindingsFromElements(
         tag: element.tag,
         fallback_tag: element.fallback_tag,
         state_tags: element.state_tags as ScadaTankStateTags | null | undefined,
-      } satisfies ScadaEquipmentStateBinding;
+        level_range: element.level_range,
+      };
     })
     .filter((binding): binding is ScadaEquipmentStateBinding => binding !== null);
 }

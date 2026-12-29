@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Local simulation of the two Highlands Park tank levels." />
+    <title>Highlands Park · Tank Level Simulator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <span class="site-name">Highlands Park</span>
+        <span class="simulation-tag">Simulated data</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="title-row">
+        <h1>Tank Level Simulator</h1>
+        <div class="controls">
+          <button id="randomize" type="button">Randomize levels</button>
+          <button class="primary" id="toggle" type="button">Pause simulation</button>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="tanks">
+        <article class="tank-card" aria-labelledby="cleaning-title">
+          <h2 id="cleaning-title">Bottom Cleaning</h2>
+          <div class="tank-stage" data-tank="LT001_R">
+            <svg viewBox="0 0 186 118" role="img" aria-label="Bottom Cleaning tank level">
+              <path class="tank-pipe" d="M0 72H30 M155 94H175V118" />
+              <rect id="TK01" x="30" y="19.58934" width="124.8" height="80.41066" fill="#0e76e7" />
+              <path class="tank-outline" d="M30 13V100H154.8V13" />
+              <text class="tank-label" x="92.4" y="55">BOTTOM<tspan x="92.4" dy="10">CLEANING</tspan></text>
+              <rect class="readout" x="66.4" y="75" width="52" height="15" rx="4" />
+              <text class="reading" data-reading x="92.4" y="82.5">—</text>
+            </svg>
+            <div class="manual-control">
+              <label for="cleaning-level">Set level <span data-range></span></label>
+              <input id="cleaning-level" type="range" step="0.1" aria-label="Set Bottom Cleaning tank level" />
+            </div>
+          </div>
+        </article>
+
+        <article class="tank-card" aria-labelledby="settling-title">
+          <h2 id="settling-title">Settling Tank</h2>
+          <div class="tank-stage" data-tank="LT002_R">
+            <svg viewBox="0 0 186 118" role="img" aria-label="Settling tank level">
+              <path class="tank-pipe" d="M0 72H30 M155 94H175V118" />
+              <rect id="TK03" x="30" y="41.818489" width="124.8" height="58.181511" fill="#0e76e7" />
+              <path class="tank-outline" d="M30 31V100H154.8V31" />
+              <text class="tank-label" x="92.4" y="59">SETTLING<tspan x="92.4" dy="10">TANK</tspan></text>
+              <rect class="readout" x="66.4" y="76" width="52" height="15" rx="4" />
+              <text class="reading" data-reading x="92.4" y="83.5">—</text>
+            </svg>
+            <div class="manual-control">
+              <label for="settling-level">Set level <span data-range></span></label>
+              <input id="settling-level" type="range" step="0.1" aria-label="Set Settling tank level" />
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <script type="module" src="./simulator.ts"></script>
+  </body>
+</html>

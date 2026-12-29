@@ -36,22 +36,34 @@ function compareByNameAndKey(
 
 function groupLagoonsByCountry(lagoons: LagoonAccess[]): LagoonCountryGroup[] {
   const groups = new Map<string, LagoonCountryGroup>();
+  const visibleLagoons = lagoons.filter((lagoon) => lagoon.can_view && lagoon.enable);
+  const knownCountries = new Map<string, { id: number; name: string }>();
 
-  lagoons
-    .filter((lagoon) => lagoon.can_view && lagoon.enable)
-    .forEach((lagoon) => {
-      const countryName = lagoon.country_name?.trim();
-      const hasCountry = lagoon.country_id !== null && Boolean(countryName);
-      const key = hasCountry ? `country-${lagoon.country_id}` : "unassigned";
-      const group = groups.get(key) ?? {
-        key,
-        name: countryName || UNASSIGNED_COUNTRY_NAME,
-        lagoons: [],
-      };
+  for (const lagoon of visibleLagoons) {
+    const name = lagoon.country_name?.trim();
+    if (name && lagoon.country_id !== null) {
+      knownCountries.set(name.toLowerCase(), { id: lagoon.country_id, name });
+    }
+  }
 
-      group.lagoons.push(lagoon);
-      groups.set(key, group);
-    });
+  for (const lagoon of visibleLagoons) {
+    const countryName = lagoon.country_name?.trim();
+    const nameKey = countryName?.toLowerCase();
+    const knownCountry = nameKey ? knownCountries.get(nameKey) : undefined;
+    const countryId = lagoon.country_id ?? knownCountry?.id;
+    let key = "unassigned";
+    if (nameKey) {
+      key = countryId != null ? `country-${countryId}` : `country-name-${encodeURIComponent(nameKey)}`;
+    }
+    const group = groups.get(key) ?? {
+      key,
+      name: knownCountry?.name || countryName || UNASSIGNED_COUNTRY_NAME,
+      lagoons: [],
+    };
+
+    group.lagoons.push(lagoon);
+    groups.set(key, group);
+  }
 
   return Array.from(groups.values())
     .map((group) => ({

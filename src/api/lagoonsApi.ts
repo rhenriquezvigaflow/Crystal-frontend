@@ -23,6 +23,7 @@ export interface LagoonAccess {
   can_edit: boolean;
   can_control: boolean;
   product_type?: ProductType | null;
+  localSceneOnly?: boolean;
 }
 
 type RawLagoon = {

@@ -4,14 +4,18 @@ import { FiActivity, FiClock, FiGrid, FiRefreshCw, FiWifi, FiWifiOff, FiX } from
 
 import Sidebar from "../components/Sidebar";
 import TopBar from "../components/TopBar";
+import { httpClient } from "../api/httpClient";
+import type { LagoonAccess } from "../api/lagoonsApi";
 import { API_WS } from "../config/api";
 import { useAuth } from "../auth/useAuth";
 import { useLagoons } from "../lagoons/useLagoons";
-import { productWsPath } from "../modules/shared/api/productEndpoints";
+import { productApiPath, productWsPath } from "../modules/shared/api/productEndpoints";
 import { useProduct } from "../modules/shared/product/useProduct";
 import { productLagoonPath } from "../modules/shared/routing/paths";
 
 type Status = { status: "online" | "offline" | "unknown"; ts: string | null; received: number };
+
+const HIGHLANDS_PARK_ID = "highlandspark";
 
 function formatDate(ts: string | null, timezone: string | null) {
   if (!ts) return "No data";
@@ -30,6 +34,7 @@ export default function DashboardRedirect() {
   const product = useProduct();
   const navigate = useNavigate();
   const [statuses, setStatuses] = useState<Record<string, Status>>({});
+  const [higlandsStatus, setHiglandsStatus] = useState<Status["status"]>("unknown");
   const [now, setNow] = useState(() => Date.now());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const sortedLagoons = useMemo(() => {
@@ -40,7 +45,45 @@ export default function DashboardRedirect() {
       a.lagoon_id.localeCompare(b.lagoon_id),
     );
   }, [lagoons]);
-  const ids = useMemo(() => lagoons.map((l) => l.lagoon_id).sort().join("|"), [lagoons]);
+  const ids = useMemo(() => lagoons
+    .filter((lagoon) => !lagoon.localSceneOnly)
+    .map((lagoon) => lagoon.lagoon_id)
+    .sort()
+    .join("|"), [lagoons]);
+  const hasHighlandsHealth = Boolean(accessToken) && product.id === "crystal" &&
+    lagoons.some((lagoon) => lagoon.lagoon_id === HIGHLANDS_PARK_ID);
+
+  useEffect(() => {
+    if (!hasHighlandsHealth) return;
+    const controller = new AbortController();
+    let timer: number;
+
+    const refreshHealth = async () => {
+      const started = Date.now();
+      try {
+        const { data } = await httpClient.get<{ status: unknown }>(
+          productApiPath("crystal", "/dashboard/higlands-park/status"),
+          { signal: controller.signal, timeout: 3000 },
+        );
+        const { status } = data;
+        if (!controller.signal.aborted) {
+          setHiglandsStatus(status === "online" || status === "offline" ? status : "unknown");
+        }
+      } catch {
+        if (!controller.signal.aborted) setHiglandsStatus("unknown");
+      } finally {
+        if (!controller.signal.aborted) {
+          timer = window.setTimeout(refreshHealth, Math.max(0, 1000 - (Date.now() - started)));
+        }
+      }
+    };
+
+    void refreshHealth();
+    return () => {
+      controller.abort();
+      window.clearTimeout(timer);
+    };
+  }, [hasHighlandsHealth]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(Date.now()), 5000);
@@ -89,12 +132,18 @@ export default function DashboardRedirect() {
     return () => { stopped = true; timers.forEach(window.clearTimeout); sockets.forEach((socket) => socket.close()); };
   }, [accessToken, ids, product.id]);
 
-  const currentStatus = (id: string) => {
-    const item = statuses[id];
-    return item && now - item.received < 30000 ? item.status : "unknown";
+  const isConnected = (lagoon: LagoonAccess) => {
+    const item = statuses[lagoon.lagoon_id];
+    if (lagoon.lagoon_id === HIGHLANDS_PARK_ID && !item?.ts) {
+      return hasHighlandsHealth && higlandsStatus === "online";
+    }
+    if (item && item.status !== "unknown" && now - item.received < 30000) {
+      return item.status === "online";
+    }
+    return false;
   };
-  const online = lagoons.filter((l) => currentStatus(l.lagoon_id) === "online").length;
-  const offline = lagoons.length - online;
+  const connected = sortedLagoons.filter(isConnected).length;
+  const disconnected = sortedLagoons.length - connected;
 
   return (
     <div className="min-h-screen text-slate-900">
@@ -115,9 +164,9 @@ export default function DashboardRedirect() {
         {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-700">{error}</p>}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { label: "Total lagoons", count: lagoons.length, Icon: FiGrid, iconColor: "bg-blue-50 text-blue-600", valueColor: "text-blue-600" },
-            { label: "Connected", count: online, Icon: FiWifi, iconColor: "bg-emerald-50 text-emerald-700", valueColor: "text-emerald-700" },
-            { label: "Disconnected", count: offline, Icon: FiWifiOff, iconColor: "bg-red-50 text-red-600", valueColor: "text-red-600" },
+            { label: "Total lagoons", count: sortedLagoons.length, Icon: FiGrid, iconColor: "bg-blue-50 text-blue-600", valueColor: "text-blue-600" },
+            { label: "Connected", count: connected, Icon: FiWifi, iconColor: "bg-emerald-50 text-emerald-700", valueColor: "text-emerald-700" },
+            { label: "Disconnected", count: disconnected, Icon: FiWifiOff, iconColor: "bg-red-50 text-red-600", valueColor: "text-red-600" },
           ].map(({ label, count, Icon, iconColor, valueColor }) => (
             <div key={label} className="rounded-xl border border-[#DCE5EB] bg-white p-5">
               <span className={`inline-flex rounded-lg p-2.5 ${iconColor}`}><Icon size={20} aria-hidden="true" /></span>
@@ -130,7 +179,7 @@ export default function DashboardRedirect() {
           <div className="flex items-center gap-2 border-b border-[#DCE5EB] px-5 py-4 font-semibold"><FiActivity className="text-blue-600" aria-hidden="true" /> Lagoon status</div>
           <ul className="divide-y divide-slate-100 md:hidden">
             {sortedLagoons.map((lagoon) => {
-              const status = currentStatus(lagoon.lagoon_id);
+              const online = isConnected(lagoon);
               const item = statuses[lagoon.lagoon_id];
               return (
                 <li key={lagoon.lagoon_id} className="px-4 py-5">
@@ -139,11 +188,14 @@ export default function DashboardRedirect() {
                       <Link className="block break-words text-sm font-semibold text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" to={productLagoonPath(product.id, lagoon.lagoon_id)}>{lagoon.lagoon_name}</Link>
                       <p className="mt-0.5 break-words text-xs text-slate-500">{lagoon.country_name || "—"}</p>
                     </div>
-                    <span className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-xs font-medium ${status === "online" ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}><span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${status === "online" ? "bg-emerald-600" : "bg-red-600"}`} />{status === "online" ? "Connected" : "Disconnected"}</span>
+                    <span className={`inline-flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-xs font-medium ${online ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"}`}>
+                      <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${online ? "bg-emerald-600" : "bg-red-600"}`} />
+                      {online ? "Connected" : "Disconnected"}
+                    </span>
                   </div>
                   <div className="mt-4 flex items-start gap-2 text-sm text-[#142D40]">
                     <FiClock aria-hidden="true" className="mt-0.5 shrink-0 text-slate-500" />
-                    <div className="min-w-0"><span className="block break-words">{formatDate(item?.ts ?? null, lagoon.timezone)}</span>{item?.ts && <span className="mt-0.5 block break-all text-xs text-slate-500">{lagoon.timezone || "UTC"}</span>}</div>
+                    <div className="min-w-0"><span className="block break-words">{formatDate(item?.ts ?? null, lagoon.timezone)}</span>{(item?.ts || lagoon.lagoon_id === HIGHLANDS_PARK_ID) && <span className="mt-0.5 block break-all text-xs text-slate-500">{lagoon.timezone || "UTC"}</span>}</div>
                   </div>
                 </li>
               );
@@ -154,14 +206,24 @@ export default function DashboardRedirect() {
               <thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr><th scope="col" className="w-[30%] px-5 py-3 font-medium">Lagoon</th><th scope="col" className="w-[20%] px-5 py-3 font-medium">Country</th><th scope="col" className="w-[20%] px-5 py-3 font-medium">Status</th><th scope="col" className="w-[30%] px-5 py-3 font-medium">Last data</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {sortedLagoons.map((lagoon) => {
-                  const status = currentStatus(lagoon.lagoon_id);
+                  const online = isConnected(lagoon);
                   const item = statuses[lagoon.lagoon_id];
                   return (
                     <tr key={lagoon.lagoon_id} className="align-middle transition-colors hover:bg-slate-50">
-                      <td className="break-words px-5 py-3"><Link className="font-medium text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" to={productLagoonPath(product.id, lagoon.lagoon_id)}>{lagoon.lagoon_name}</Link></td>
+                      <td className="break-words px-5 py-3">
+                        <Link className="font-medium text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600" to={productLagoonPath(product.id, lagoon.lagoon_id)}>{lagoon.lagoon_name}</Link>
+                      </td>
                       <td className="break-words px-5 py-3 text-slate-600">{lagoon.country_name || "—"}</td>
-                      <td className="px-5 py-3"><span className={`flex items-center gap-2 ${status === "online" ? "text-emerald-700" : "text-red-600"}`}><span aria-hidden="true" className="relative flex h-4 w-4 shrink-0 items-center justify-center"><span className={`absolute inline-flex h-3 w-3 rounded-full opacity-75 motion-safe:animate-ping motion-reduce:hidden ${status === "online" ? "bg-emerald-500" : "bg-red-500"}`} /><span className={`relative h-2.5 w-2.5 rounded-full motion-safe:animate-pulse ${status === "online" ? "bg-emerald-600" : "bg-red-600"}`} /></span>{status === "online" ? "Connected" : "Disconnected"}</span></td>
-                      <td className="break-words px-5 py-3"><span className="block text-[#142D40]">{formatDate(item?.ts ?? null, lagoon.timezone)}</span>{item?.ts && <span className="mt-0.5 block text-xs text-slate-500">{lagoon.timezone || "UTC"}</span>}</td>
+                      <td className="px-5 py-3">
+                        <span className={`flex items-center gap-2 ${online ? "text-emerald-700" : "text-red-600"}`}>
+                          <span aria-hidden="true" className="relative flex h-4 w-4 shrink-0 items-center justify-center">
+                            <span className={`absolute inline-flex h-3 w-3 rounded-full opacity-75 motion-safe:animate-ping motion-reduce:hidden ${online ? "bg-emerald-500" : "bg-red-500"}`} />
+                            <span className={`relative h-2.5 w-2.5 rounded-full motion-safe:animate-pulse ${online ? "bg-emerald-600" : "bg-red-600"}`} />
+                          </span>
+                          {online ? "Connected" : "Disconnected"}
+                        </span>
+                      </td>
+                      <td className="break-words px-5 py-3"><span className="block text-[#142D40]">{formatDate(item?.ts ?? null, lagoon.timezone)}</span>{(item?.ts || lagoon.lagoon_id === HIGHLANDS_PARK_ID) && <span className="mt-0.5 block text-xs text-slate-500">{lagoon.timezone || "UTC"}</span>}</td>
                     </tr>
                   );
                 })}
@@ -169,7 +231,7 @@ export default function DashboardRedirect() {
             </table>
           </div>
           {loading && <p className="p-6 text-sm text-slate-500">Loading lagoons…</p>}
-          {!loading && !error && lagoons.length === 0 && <p className="p-6 text-sm text-slate-500">No lagoons are available for your account.</p>}
+          {!loading && !error && sortedLagoons.length === 0 && <p className="p-6 text-sm text-slate-500">No lagoons are available for your account.</p>}
         </section>
       </main>
       </div>

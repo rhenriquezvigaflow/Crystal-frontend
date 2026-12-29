@@ -207,7 +207,7 @@ export default function LagoonsView({ legacyRoute = false }: { legacyRoute?: boo
           selectedLagoonId={selectedLagoon.lagoon_id}
           onLagoonChange={handleLagoonChange}
           canEdit={selectedLagoon.can_edit}
-          onOpenAlarms={() => setIsAlarmModalOpen(true)}
+          onOpenAlarms={selectedLagoon.localSceneOnly ? undefined : () => setIsAlarmModalOpen(true)}
           onLogout={handleLogout}
           onMenuToggle={() => setIsMobileNavOpen((open) => !open)}
           isMenuOpen={isMobileNavOpen}

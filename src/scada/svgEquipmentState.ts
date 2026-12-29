@@ -3,9 +3,11 @@ import {
   getDiscreteStateColor,
   normalizeDiscreteState,
 } from "./layoutSceneResolver";
-import type { ScadaRenderRule } from "../types/scada-layouts";
+import type { ScadaRenderRule, ScadaTankLevelRange } from "../types/scada-layouts";
 
 const SHAPE_SELECTOR = "path, circle, ellipse, rect, polygon, polyline, line";
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+const TANK_LEVEL_MARKS = 8;
 const STATE_CLASSES = [
   "scada-equipment-state--0",
   "scada-equipment-state--1",
@@ -262,6 +264,59 @@ function createDiscreteRenderer(
   };
 }
 
+function createMeasuredTankRenderer(
+  root: SVGElement,
+  range: ScadaTankLevelRange,
+): ScadaEquipmentRenderer | null {
+  const water = resolveTankFillNode(root);
+  const geometry = water ? resolveTankGeometry(water) : null;
+  if (geometry?.kind !== "rect") return null;
+
+  const rect = geometry.node;
+  const x = rect.x.baseVal.value;
+  const width = rect.width.baseVal.value;
+  if (!Number.isFinite(x) || !Number.isFinite(width) || width <= 0) return null;
+
+  const { baseY, maxHeight } = geometry;
+  const bottom = baseY + maxHeight;
+  const right = x + width;
+  const snapshots = snapshotNodes([rect]);
+  const scale = rect.ownerDocument.createElementNS(SVG_NAMESPACE, "g");
+  scale.setAttribute("aria-hidden", "true");
+  scale.setAttribute("class", "pointer-events-none");
+  const transform = rect.getAttribute("transform");
+  if (transform) scale.setAttribute("transform", transform);
+
+  const lastMark = TANK_LEVEL_MARKS - 1;
+  for (let index = 0; index < TANK_LEVEL_MARKS; index += 1) {
+    const fraction = index / lastMark;
+    const y = String(bottom - fraction * maxHeight);
+    const tick = rect.ownerDocument.createElementNS(SVG_NAMESPACE, "line");
+    tick.setAttribute("x1", String(right));
+    tick.setAttribute("x2", String(right + 6));
+    tick.setAttribute("y1", y);
+    tick.setAttribute("y2", y);
+    tick.setAttribute("class", "stroke-slate-500");
+    scale.append(tick);
+  }
+
+  rect.after(scale);
+  return {
+    update(value: unknown) {
+      const reading = typeof value === "string" && value.trim() ? Number(value) : value;
+      const hasReading = typeof reading === "number" && Number.isFinite(reading);
+      const ratio = hasReading ? clamp((reading - range.min) / (range.max - range.min), 0, 1) : 0;
+      const filledHeight = maxHeight * ratio;
+      rect.setAttribute("height", filledHeight.toFixed(2));
+      rect.setAttribute("y", (bottom - filledHeight).toFixed(2));
+    },
+    dispose() {
+      scale.remove();
+      restoreNodes(snapshots);
+    },
+  };
+}
+
 function createTankRenderer(
   root: SVGElement,
   binding: ScadaEquipmentStateBinding,
@@ -331,7 +386,9 @@ export function createScadaEquipmentRenderer(
   if (!root) return null;
 
   if (binding.type === "tank") {
-    return createTankRenderer(root, binding, rule);
+    return binding.level_range
+      ? createMeasuredTankRenderer(root, binding.level_range)
+      : createTankRenderer(root, binding, rule);
   }
 
   return createDiscreteRenderer(root, binding, rule);

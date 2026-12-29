@@ -39,6 +39,11 @@ export interface ScadaTankStateTags {
   HIGH?: ScadaTankStateTagSelector;
 }
 
+export interface ScadaTankLevelRange {
+  min: number;
+  max: number;
+}
+
 export interface ScadaRenderRuleState {
   color?: string | null;
   level?: number | null;
@@ -82,6 +87,7 @@ export interface LagoonScadaKpiDefinition {
   unit?: string | null;
   position: ScadaLayoutPosition;
   icon_type?: string | null;
+  value_only?: boolean | null;
   always_visible?: boolean | null;
 }
 
@@ -89,7 +95,9 @@ export type LagoonScadaPumpDefinition = LagoonScadaEquipmentDefinition;
 
 export type LagoonScadaValveDefinition = LagoonScadaEquipmentDefinition;
 
-export type LagoonScadaTankDefinition = LagoonScadaEquipmentDefinition;
+export interface LagoonScadaTankDefinition extends LagoonScadaEquipmentDefinition {
+  level_range?: ScadaTankLevelRange | null;
+}
 
 export type LagoonScadaChemicalDefinition = LagoonScadaEquipmentDefinition;
 
@@ -188,11 +196,13 @@ export interface ResolvedScadaElement {
   svg_target?: string | null;
   unit?: string | null;
   icon_type?: string | null;
+  value_only?: boolean | null;
   panel?: string | null;
   control_id?: string | null;
   always_visible?: boolean | null;
   fallback_tag?: string | null;
   state_tags?: ScadaTankStateTags | null;
+  level_range?: ScadaTankLevelRange | null;
   src?: string | null;
   alt?: string | null;
   width?: string | number | null;

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-import { fetchLagoons } from "../api/lagoonsApi";
+import { fetchLagoons, type LagoonAccess } from "../api/lagoonsApi";
 import type { ProductType } from "../modules/shared/product/types";
 import { useAuth } from "../auth/useAuth";
 import { ApiError } from "../auth/authApi";
@@ -10,6 +10,27 @@ import {
   type LagoonsContextValue,
   type LagoonsState,
 } from "./lagoonsContextValue";
+
+function getLocalHighlandsPark(lagoons: LagoonAccess[]): LagoonAccess {
+  const paraguay = lagoons.find((lagoon) =>
+    lagoon.country_id !== null && lagoon.country_name?.trim().toLowerCase() === "paraguay"
+  );
+  return {
+    lagoon_id: "highlandspark",
+    lagoon_name: "Highlands Park",
+    country_id: paraguay?.country_id ?? null,
+    country_name: paraguay?.country_name ?? "Paraguay",
+    scada_layout: "layout2",
+    timezone: "America/Asuncion",
+    ip: null,
+    enable: true,
+    can_view: true,
+    can_edit: false,
+    can_control: false,
+    product_type: "crystal",
+    localSceneOnly: true,
+  };
+}
 
 function getLagoonsError(err: unknown): { message: string; status: number | null } {
   if (err instanceof ApiError) {
@@ -57,7 +78,10 @@ export function LagoonsProvider({
     try {
       const data = await fetchLagoons(productType);
       const visible = data.filter((lagoon) => lagoon.can_view && lagoon.enable);
-
+      const hasHighlandsPark = data.some((lagoon) => lagoon.lagoon_id === "highlandspark");
+      if (import.meta.env.DEV && productType === "crystal" && !hasHighlandsPark) {
+        visible.push(getLocalHighlandsPark(visible));
+      }
       setState({
         lagoons: visible,
         loading: false,
